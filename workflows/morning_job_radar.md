@@ -37,7 +37,9 @@ Hand-test one piece:
    - A failed batch is retried once. If it fails again, those jobs show "Not scored" and never get an invented score.
    - Takes about 40 s per batch.
 5. **Report** (`build_report.py`).
-   - Reuses the scraper's `export_html_report.py`. Jobs are sorted by score, highest first, and the page is searchable and sortable.
+   - "Best matches" lists jobs scoring 50+, highest first. Any "Not scored" jobs come right after. Jobs under 50 sit in a collapsed **Weak matches** section at the bottom, closed by default.
+   - Styling reuses the scraper's `export_html_report.py` CSS. The scraper's exporter draws a single table, so it couldn't hold the collapsed section.
+   - Rebuild a report's HTML from its JSON without fetching or scoring: `python tools\build_report.py reports\<date>.json`.
    - Output is `reports/YYYY-MM-DD.html` (+ `.json`). Later runs the same day write `-run2`, `-run3` …, so the morning report is never overwritten.
 6. **Memory.** Jobs go into `data/seen_jobs.json` **after** the report is written (skipped with `--dry-run`).
 
