@@ -1,0 +1,1653 @@
+{
+  "meta": {
+    "site": "Morning Job Radar 2026-11-22",
+    "description": "119 new jobs",
+    "source_url": "Sources: ReliefWeb, MyJobMag, Remotive, DailyRemote",
+    "scraped_at": "2026-11-22T16:53:57",
+    "items_seen": 305,
+    "duplicates_removed": 1,
+    "filtered_out": {
+      "no matching track": 184,
+      "location": 1
+    },
+    "pages_fetched": 4,
+    "requests_made": 4,
+    "cache_hits": 43,
+    "stopped_because": "finished",
+    "method": "polite requests (WAT scraper PoliteFetcher)",
+    "extractor": "radar source modules",
+    "dedupe_key": [
+      "canonical link",
+      "title + company"
+    ],
+    "seconds": 726,
+    "user_agent": "WATScraper/1.0 (+https://github.com/ahmedolaa)",
+    "notes": [
+      "ReliefWeb: 20 found / 20 match / 20 new · MyJobMag: 153 found / 82 match / 82 new · Remotive: 10 found / 4 match / 4 new · DailyRemote: 122 found / 13 match / 13 new",
+      "Scoring: 119 scored, 0 not scored (model sonnet)",
+      "'Duplicates removed' includes jobs already shown in an earlier report."
+    ],
+    "missing_values": {
+      "title": 0,
+      "score": 0,
+      "reason": 0,
+      "company": 13,
+      "location": 1,
+      "source": 0,
+      "posted": 0,
+      "tracks": 0,
+      "url": 0
+    }
+  },
+  "columns": [
+    {
+      "key": "title",
+      "label": "Job",
+      "type": "text",
+      "width": 40
+    },
+    {
+      "key": "score",
+      "label": "Score",
+      "type": "number",
+      "width": 8
+    },
+    {
+      "key": "reason",
+      "label": "Why",
+      "type": "text",
+      "width": 60
+    },
+    {
+      "key": "company",
+      "label": "Company",
+      "type": "text",
+      "width": 24
+    },
+    {
+      "key": "location",
+      "label": "Location",
+      "type": "text",
+      "width": 18
+    },
+    {
+      "key": "source",
+      "label": "Source",
+      "type": "text",
+      "width": 12
+    },
+    {
+      "key": "posted",
+      "label": "Posted",
+      "type": "text",
+      "width": 11
+    },
+    {
+      "key": "tracks",
+      "label": "Track",
+      "type": "list",
+      "width": 18
+    },
+    {
+      "key": "url",
+      "label": "Link",
+      "type": "url",
+      "width": 40
+    }
+  ],
+  "items": [
+    {
+      "title": "AI Video Content Creator",
+      "score": 82,
+      "reason": "Candidate creates AI-assisted tutorial videos with Remotion, Claude Code and Codex and publishes them to YouTube, which matches closely. The job text is brief, so portfolio or video-editing tool requirements are unknown.",
+      "company": "Whip Smart Service Providers Limited",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "AI Content Creator"
+      ],
+      "url": "https://www.myjobmag.com/job/ai-video-content-creator-whip-smart-service-providers-limited"
+    },
+    {
+      "title": "Graduate IT Support Trainee",
+      "score": 80,
+      "reason": "Graduate IT support trainee matches the CV's NYSC IT support, SIWES helpdesk, hardware/software troubleshooting and Software Engineering degree. Job text is brief, so specific requirements are unconfirmed.",
+      "company": "Hydropet Oil Services Limited",
+      "location": "Rivers",
+      "source": "MyJobMag",
+      "posted": "2026-11-13",
+      "tracks": [
+        "IT Support",
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/graduate-it-support-trainee-hydropet-oil-services-limited"
+    },
+    {
+      "title": "AI Automation Specialist",
+      "score": 72,
+      "reason": "Daily use of Claude, Claude Code and Codex, the Python scraper and job-listing automation projects, and Excel/records work fit AI automation. Missing: explicit API/webhook or automation-platform experience. Job text is brief.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "AI Automation"
+      ],
+      "url": "https://dailyremote.com/remote-job/ai-automation-specialist-5943119"
+    },
+    {
+      "title": "IT Technician II (International)",
+      "score": 72,
+      "reason": "Matches the candidate's NYSC and SIWES IT support experience: hardware and software troubleshooting, helpdesk and user assistance. Missing: formal remote-support tooling, client phone support and on-call experience. The 'II' level may expect more experience.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "IT Support"
+      ],
+      "url": "https://dailyremote.com/remote-job/it-technician-ii-international-5941939"
+    },
+    {
+      "title": "IT Officer & Business Development Support Officer",
+      "score": 72,
+      "reason": "IT support plus business development support in Lagos. The CV fits with IT support experience at NYSC and SIWES, plus work with marketing teams at Farmilik. The job text is truncated, so exact requirements are unknown.",
+      "company": "Whip Smart Service Providers Limited",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-09",
+      "tracks": [
+        "IT Support"
+      ],
+      "url": "https://www.myjobmag.com/job/it-officer-business-development-support-officer-whip-smart-service-providers-limited"
+    },
+    {
+      "title": "AI Trainer - Video Annotation",
+      "score": 72,
+      "reason": "No experience required; needs attention to detail and strong written English, and the candidate has AI tool familiarity, video production experience and accuracy-focused records work. Freelance contract with no specific CV match for annotation.",
+      "company": "iMerit Technology",
+      "location": "Worldwide",
+      "source": "Remotive",
+      "posted": "2026-10-22",
+      "tracks": [
+        "AI Automation"
+      ],
+      "url": "https://remotive.com/remote-jobs/artificial-intelligence/ai-trainer-video-annotation-2091161"
+    },
+    {
+      "title": "AI Content Creator",
+      "score": 68,
+      "reason": "Strong use of AI tools (Claude, Claude Code, Codex) to produce video content at Farmilik, working with a marketing team. Missing: a portfolio of AI visual or image generation tools and social media campaign experience.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-16",
+      "tracks": [
+        "AI Content Creator"
+      ],
+      "url": "https://dailyremote.com/remote-job/ai-content-creator-5917085"
+    },
+    {
+      "title": "IT Support",
+      "score": 68,
+      "reason": "Junior IT Support Officer, a good level match for hardware and software troubleshooting and helpdesk experience. The requirement is an OND in Computer Science; the candidate holds a B.Sc. in Software Engineering, which is higher. The text is thin.",
+      "company": "Skynet Worldwide Express",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-13",
+      "tracks": [
+        "IT Support"
+      ],
+      "url": "https://www.myjobmag.com/job/it-support-skynet-worldwide-express"
+    },
+    {
+      "title": "Web Developer / IT Support Officer",
+      "score": 62,
+      "reason": "Combines IT support (strong CV match: hardware, software, network support) with web development and maintenance. The CV shows only basic Python and no web development skills beyond a browser game and scraper projects. The text is thin.",
+      "company": "Bergstein Health Group",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "IT Support"
+      ],
+      "url": "https://www.myjobmag.com/job/web-developer-it-support-officer-bergstein-health-group"
+    },
+    {
+      "title": "Publicity Officer (Volunteer)",
+      "score": 62,
+      "reason": "Volunteer publicity role fits the CV's AI-assisted content creation, tutorial videos published to YouTube and work with marketing teams at Farmilik. Missing: formal publicity strategy or PR experience; job text is partial.",
+      "company": "Greener Nigeria Initiative",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/publicity-officer-volunteer-greener-nigeria-initiative"
+    },
+    {
+      "title": "Content Creator (NYSC)",
+      "score": 62,
+      "reason": "CV shows AI-assisted content creation and tutorial videos for Farmilik, plus marketing team work. The job text is thin and it is an NYSC role; the CV shows his NYSC service already completed (Aug 2025), so eligibility is doubtful.",
+      "company": "Oxgital",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-18",
+      "tracks": [
+        "AI Content Creator",
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/content-creator-nysc-oxgital-1"
+    },
+    {
+      "title": "HR / Admin Assistant (NYSC)",
+      "score": 60,
+      "reason": "NYSC HR/admin role matches the candidate's admin records digitisation and Excel work at the Ministry. However, the candidate has already finished NYSC (certificate Aug 2025), so they may not be eligible, and the CV shows no HR experience.",
+      "company": "The M & W Nuts company",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-21",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/hr-admin-assistant-nysc-the-m-w-nuts-company"
+    },
+    {
+      "title": "Media Officer (Volunteer)",
+      "score": 60,
+      "reason": "Volunteer media role; CV shows tutorial video production with Remotion and AI tools plus YouTube publishing, which fits videography and media content. It shows no photography or event coverage experience.",
+      "company": "Greener Nigeria Initiative",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/media-officer-volunteer-greener-nigeria-initiative"
+    },
+    {
+      "title": "Video Editor (NYSC)",
+      "score": 58,
+      "reason": "He makes tutorial videos with Remotion and AI tools and publishes to YouTube, which is relevant. The CV shows no conventional video editing software, and the role is NYSC-targeted while his service is already completed.",
+      "company": "Oxgital",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-18",
+      "tracks": [
+        "AI Content Creator",
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/video-editor-nysc-oxgital"
+    },
+    {
+      "title": "AI Native Frontend Development Intern",
+      "score": 58,
+      "reason": "AI-native frontend internship fits a Software Engineering graduate who uses Claude Code and has built a browser game and used React-based Remotion. Frontend skills are not explicit and Python is listed as basic.",
+      "company": "FlexiSAF Edusoft Limited",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-12",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/ai-native-frontend-development-intern-flexisaf-edusoft-limited-1"
+    },
+    {
+      "title": "Remote Office Assistant",
+      "score": 58,
+      "reason": "Records digitisation and Excel management at NYSC, plus coordination and deadline work, fit admin and data entry. The CV shows no bookkeeping or billing experience.",
+      "company": "Coalition Technologies",
+      "location": "Worldwide",
+      "source": "Remotive",
+      "posted": "2026-11-11",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495"
+    },
+    {
+      "title": "Software Intern (Web Platform)",
+      "score": 55,
+      "reason": "Entry-level software intern role fits a Software Engineering graduate with basic Python and AI-assisted dev experience. The job text is thin, and the CV shows little web development beyond a Python scraper and Remotion/React video code.",
+      "company": "Jaza Energy",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/software-intern-web-platform-jaza-energy"
+    },
+    {
+      "title": "Social Media Manager (Volunteer)",
+      "score": 55,
+      "reason": "Volunteer social media role; CV shows AI-assisted content creation and publishing videos to YouTube for Farmilik. It lacks evidence of social media strategy, scheduling or audience growth.",
+      "company": "Greener Nigeria Initiative",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "AI Content Creator",
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/social-media-manager-volunteer-greener-nigeria-initiative-1"
+    },
+    {
+      "title": "Officer, Health Informatics",
+      "score": 55,
+      "reason": "Health data collection, analysis and reporting in Borno, where the candidate lives. The CV has Excel, SQL/Tableau/Power BI certification and records digitisation. It shows no health informatics or DHIS2 experience, and the job text is thin on seniority.",
+      "company": "International Medical Corps",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/officer-health-informatics-international-medical-corps"
+    },
+    {
+      "title": "Graduate Engineering Trainee (GET) – Accelerator Program",
+      "score": 55,
+      "reason": "A graduate software trainee role fits his Software Engineering degree, basic Python and IT support background. The job also covers embedded systems, IoT and battery and power systems, which the CV does not show.",
+      "company": "Code Lab IT & Engineering Services",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/graduate-engineering-trainee-get-accelerator-program-code-lab-it-amp-engineering-services"
+    },
+    {
+      "title": "IT End User Support - Lagos Central and Marina",
+      "score": 50,
+      "reason": "First-level IT end-user support matches the candidate's helpdesk and troubleshooting experience. However, the job is for OND holders only with a maximum age of 28, which may exclude a B.Sc. holder, so the score is conservative.",
+      "company": "Tranter IT Infrastructure Services Limited",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-21",
+      "tracks": [
+        "IT Support"
+      ],
+      "url": "https://www.myjobmag.com/job/it-end-user-support-lagos-central-and-marina-tranter-it-infrastructure-services-limited"
+    },
+    {
+      "title": "First IBAM 2026 / 2027 Graduate Trainee Programme Recruitment",
+      "score": 50,
+      "reason": "Graduate trainee programme suits a recent graduate with a B.Sc. and cross-team coordination experience. The job text is thin, with no stated field or requirements, so the score is conservative.",
+      "company": "First Asset Management Limited",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-21",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/first-ibam-2026-2027-graduate-trainee-programme-recruitment-first-asset-management-limited"
+    },
+    {
+      "title": "Video Editor",
+      "score": 50,
+      "reason": "The candidate makes tutorial videos at Farmilik with Remotion and AI tools and publishes to YouTube. Missing: traditional video editing software and experience editing podcasts or talking-head footage for LinkedIn and Instagram.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "AI Content Creator"
+      ],
+      "url": "https://dailyremote.com/remote-job/video-editor-5939763"
+    },
+    {
+      "title": "Graduate Trainee Programme",
+      "score": 50,
+      "reason": "Fresh-graduate trainee programme fits the candidate's level and degree. The job text gives no field or requirements, so the score is conservative. Note the candidate graduated in 2023.",
+      "company": "Kleenol Nigeria Limited",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-19",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/graduate-trainee-programme-kleenol-nigeria-limited"
+    },
+    {
+      "title": "Field Operations and Data Management Consultant",
+      "score": 50,
+      "reason": "Data management consultancy open to Nigerian nationals. Excel records digitisation and the data analysis course fit. Field operations and agricultural program experience is missing, though Farmilik is a farm app. Seniority and years required are not clear from the text.",
+      "company": "African Agricultural Leadership Institute",
+      "location": "Oyo",
+      "source": "MyJobMag",
+      "posted": "2026-11-19",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/field-operations-and-data-management-consultant-african-agricultural-leadership-institute"
+    },
+    {
+      "title": "Social & Behaviour Change Communication Officer (SBCCO)",
+      "score": 50,
+      "reason": "Communications role. The CV shows AI-assisted content creation, tutorial videos, YouTube publishing and work with marketing teams. It shows no formal SBCC, public health or marketing officer experience, and the job text is thin on required years.",
+      "company": "MSI Reproductive Choices",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-19",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/social-and-behaviour-change-communication-officer-sbcco-msi-reproductive-choices"
+    },
+    {
+      "title": "Video Editor",
+      "score": 50,
+      "reason": "Candidate makes tutorial videos with Remotion and AI tools (Claude, Claude Code) and publishes to YouTube, which fits a video role mentioning 'claude edit skills'. Details are thin and traditional video editing experience isn't shown.",
+      "company": "Everkind Health Care",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "AI Content Creator"
+      ],
+      "url": "https://www.myjobmag.com/job/video-editor-everkind-health-care-1"
+    },
+    {
+      "title": "Customer Service Representative Intern",
+      "score": 50,
+      "reason": "Entry-level internship; helpdesk and user-assistance experience at NYSC and SIWES plus communication skills fit. No dedicated customer service experience is shown, and the job text is thin.",
+      "company": "Remote Hustle",
+      "location": null,
+      "source": "MyJobMag",
+      "posted": "2026-11-16",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/customer-service-representative-intern"
+    },
+    {
+      "title": "Programme Officer - TradeMark Africa - Nigeria",
+      "score": 50,
+      "reason": "Programme Officer role in Abuja involves tracking records, deadlines, schedules and coordinating logistics. This fits the candidate's Excel records management, digitisation and Azure DevOps work-item tracking, and Nigerian location is fine. The candidate has no M&E, procurement or donor-reporting experience, and the job text was truncated.",
+      "company": "DRS",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-11",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238029/programme-officer-trademark-africa-nigeria"
+    },
+    {
+      "title": "Social Media Manager",
+      "score": 45,
+      "reason": "The candidate has AI-assisted content creation and YouTube publishing experience at Farmilik. The CV shows no social media management or engagement-growth experience, and the job text is very thin.",
+      "company": "Zodel Biotec Ltd",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "AI Content Creator"
+      ],
+      "url": "https://www.myjobmag.com/job/social-media-manager-zodel-biotec-ltd"
+    },
+    {
+      "title": "Social Media Manager (NYSC)",
+      "score": 45,
+      "reason": "Digital content and multimedia production match the candidate's Remotion/AI tutorial videos and YouTube publishing. The CV shows no social media management experience. This is an NYSC role and the candidate has already completed NYSC.",
+      "company": "Oxgital",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-18",
+      "tracks": [
+        "AI Content Creator",
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/social-media-manager-nysc-oxgital"
+    },
+    {
+      "title": "AI Automation Practice Lead",
+      "score": 45,
+      "reason": "Delivering AI automation training and coaching fits the candidate's AI tool use (Claude Code, Codex, scraper and automation projects) and user training skills. The CV shows no formal teaching or coaching experience, and the 'Practice Lead' level suggests more seniority. The job text is truncated.",
+      "company": "Utiva",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "AI Automation"
+      ],
+      "url": "https://www.myjobmag.com/job/ai-automation-practice-lead-utiva"
+    },
+    {
+      "title": "HR Graduate Trainee",
+      "score": 45,
+      "reason": "CV shows records digitisation in Excel and administrative coordination at NYSC, which fits personnel records tasks. No HR, recruitment or onboarding experience shown, and job text is truncated.",
+      "company": "Engineering Automation Technology Limited (EATECH)",
+      "location": "Akwa Ibom",
+      "source": "MyJobMag",
+      "posted": "2026-11-11",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/hr-graduate-trainee-engineering-automation-technology-limited-eatech"
+    },
+    {
+      "title": "Procurement and Admin Officer",
+      "score": 42,
+      "reason": "The CV's NYSC record digitisation and Excel management, deadline coordination and office IT support fit the admin side. It shows no procurement experience.",
+      "company": "Life Spring Development Foundation (LSDF)",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/procurement-and-admin-officer-life-spring-development-foundation-lsdf-1"
+    },
+    {
+      "title": "HR Executive Intern",
+      "score": 42,
+      "reason": "Admin record management and database-style Excel work fit the employee-database part, and it's an intern level. The CV shows no HR, recruiting or payroll experience.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://dailyremote.com/remote-job/hr-executive-intern-5942576"
+    },
+    {
+      "title": "Social Media Manager",
+      "score": 42,
+      "reason": "Content creation with AI and publishing to YouTube is partly relevant. The CV shows no social media management, strategy or analytics experience, and the role is a manager position.",
+      "company": "Coinbox Limited",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-18",
+      "tracks": [
+        "AI Content Creator"
+      ],
+      "url": "https://www.myjobmag.com/job/social-media-manager-coinbox-limited"
+    },
+    {
+      "title": "AI Native UI/UX Design Intern",
+      "score": 42,
+      "reason": "AI-native design internship with a self-study approach suits a learner who uses AI tools and builds with Claude. The CV shows no UI/UX design skills or tools.",
+      "company": "FlexiSAF Edusoft Limited",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-12",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/ai-native-ui-ux-design-intern-flexisaf-edusoft-limited-1"
+    },
+    {
+      "title": "Software Intern (Mobile)",
+      "score": 40,
+      "reason": "Intern level suits the candidate, and the degree is relevant. The role is Android app development, and the CV shows no mobile or Android experience.",
+      "company": "Jaza Energy",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/software-intern-mobile-jaza-energy"
+    },
+    {
+      "title": "HR Assistant - Maiduguri",
+      "score": 40,
+      "reason": "Entry-level HR assistant based in Maiduguri, where the candidate lives. Admin records digitisation and archiving in Excel at NYSC fit the document-handling work; no HR or labour law experience shown.",
+      "company": "INTERSOS",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-17",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238733/hr-assistant-maiduguri"
+    },
+    {
+      "title": "Growth Marketing Intern",
+      "score": 40,
+      "reason": "Growth marketing intern at a Nigerian prop-tech startup; CV shows AI-assisted content and marketing-team collaboration at Farmilik, but no growth/marketing-specific skills. Job text is truncated, so scored conservatively.",
+      "company": "FairNest Housing",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/growth-marketing-intern-fairnest-housing"
+    },
+    {
+      "title": "Graduate Trainee",
+      "score": 40,
+      "reason": "Targets NYSC corps members, but the candidate has already completed service (Aug 2025). The job text is too thin to judge the actual duties, so the score is conservative.",
+      "company": "Proten",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-11",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/graduate-trainee-proten"
+    },
+    {
+      "title": "SEO Specialist Intern",
+      "score": 38,
+      "reason": "Data analysis certificate and web-scraping projects give some research and analysis grounding, and it's an intern level. The CV shows no SEO, website audit or client-facing experience.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://dailyremote.com/remote-job/seo-specialist-intern-5942577"
+    },
+    {
+      "title": "Social Media Content Creator",
+      "score": 38,
+      "reason": "Content creation and marketing-team collaboration is partly relevant through the Farmilik videos. Missing: graphic design, carousels, B2B social copywriting and any social media strategy experience.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-15",
+      "tracks": [
+        "AI Content Creator"
+      ],
+      "url": "https://dailyremote.com/remote-job/social-media-content-creator-5898993"
+    },
+    {
+      "title": "HR Intern",
+      "score": 38,
+      "reason": "Remote HR intern role; CV shows records management, coordination and communication skills, but no HR or recruitment experience. Job text is partial.",
+      "company": "LEAM Consulting Limited",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-13",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/hr-intern-leam-consulting-limited-2"
+    },
+    {
+      "title": "Procurement Assistance (Fresh Graduate)",
+      "score": 38,
+      "reason": "Fresh-graduate procurement assistant role; CV shows Excel and records management but no procurement experience. Job text is thin, so score is conservative.",
+      "company": "Detopsy Engineering Limited",
+      "location": "Rivers",
+      "source": "MyJobMag",
+      "posted": "2026-11-12",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/procurement-assistance-fresh-graduate-detopsy-engineering-limited"
+    },
+    {
+      "title": "Website Design Intern",
+      "score": 38,
+      "reason": "Web design internship in Abuja (Nigerian city, so no penalty); candidate has a Software Engineering degree and some AI-built web work, but no web design portfolio or tools in the CV.",
+      "company": "FlexiSAF Edusoft Limited",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-12",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/website-design-intern-flexisaf-edusoft-limited-3"
+    },
+    {
+      "title": "Advocacy Officer (Volunteer)",
+      "score": 35,
+      "reason": "Volunteer advocacy role; CV shows communication and teamwork but no advocacy, policy or campaign experience. Job text is thin.",
+      "company": "Greener Nigeria Initiative",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/advocacy-officer-volunteer-greener-nigeria-initiative"
+    },
+    {
+      "title": "Paid Ads Performance Marketer (NYSC)",
+      "score": 35,
+      "reason": "Content creation and multimedia production partly match the Farmilik video work. The title is paid ads performance marketing, and the CV shows no ads or marketing analytics experience. This is also an NYSC role, and the candidate has completed NYSC.",
+      "company": "Oxgital",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-18",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/paid-ads-performance-marketer-nysc-oxgital"
+    },
+    {
+      "title": "Graduate Programme",
+      "score": 35,
+      "reason": "Job text is truncated, with no clear requirements or role, so the fit can't be judged. It is a graduate programme and he is a recent graduate, but nothing specific matches his CV.",
+      "company": "DP World",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-18",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/graduate-programme-dp-world"
+    },
+    {
+      "title": "Finance Assistant(NYSC)",
+      "score": 35,
+      "reason": "Admin support in Excel and records digitisation partly fit. The role is for NYSC corps members, which the candidate has already completed, and the CV shows no finance or accounting experience.",
+      "company": "Weststar Vehicle Care Limited",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-10",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/finance-assistant-nysc-weststar-vehicle-care-limited-5"
+    },
+    {
+      "title": "Planning Personnel (NYSC)",
+      "score": 35,
+      "reason": "Coordination of digitisation tasks with supervisors on tight deadlines and Azure DevOps work items loosely fit project planning. The role is for NYSC corps members and the candidate has completed service. The job text is thin.",
+      "company": "Smartflow Technologies Limited",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-10",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/planning-personnel-nysc-smartflow-technologies-limited"
+    },
+    {
+      "title": "Tier III Service Desk Engineer",
+      "score": 35,
+      "reason": "Candidate has helpdesk, hardware/software troubleshooting and user training experience, matching the duties. This is a Tier 3 escalation role needing an experienced technician and project leadership, and the candidate has about a year of IT support plus an internship.",
+      "company": "Unio Digital",
+      "location": "Worldwide",
+      "source": "Remotive",
+      "posted": "2026-11-07",
+      "tracks": [
+        "IT Support"
+      ],
+      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045"
+    },
+    {
+      "title": "Officer, Logistics, South-South",
+      "score": 30,
+      "reason": "Logistics operations role; CV has admin records and coordination via Excel but no logistics experience. Location in Rivers is fine since the candidate will relocate.",
+      "company": "Evidence Action",
+      "location": "Rivers",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/officer-logistics-south-south-evidence-action"
+    },
+    {
+      "title": "Program Monitoring and Improvement (PMI) Coordinator",
+      "score": 30,
+      "reason": "Monitoring, evaluation and research role. The CV's data analysis certificate (SQL, Tableau, Power BI, Excel) helps, but it has no M&E, research or health program experience, and the role is a lead position.",
+      "company": "Life Spring Development Foundation (LSDF)",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/program-monitoring-and-improvement-pmi-coordinator-life-spring-development-foundation-lsdf"
+    },
+    {
+      "title": "CyberArk AI Agents & Accelerators -",
+      "score": 30,
+      "reason": "Hands-on use of Claude Code and AI tools and tutorial creation for Farmilik partly fit the training element. The CV shows no CyberArk, security or AI agent development experience, and the job text is thin.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "AI Automation"
+      ],
+      "url": "https://dailyremote.com/remote-job/cyber-ark-ai-agents-accelerators-5943406"
+    },
+    {
+      "title": "Creative Graphic Designer Intern",
+      "score": 30,
+      "reason": "Collaboration with marketing teams and video/content work is loosely related, but the CV shows no graphic design skills or tools. The job text is thin on requirements.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://dailyremote.com/remote-job/creative-graphic-designer-intern-5942575"
+    },
+    {
+      "title": "Associate Designer",
+      "score": 30,
+      "reason": "Open to Nigeria-based candidates, but the role is a design-research job (field interviews, prototyping, human-centred design) and the CV shows no design research experience. Only loosely related through the Farmilik tutorial work; the text is also partly truncated.",
+      "company": "IRC",
+      "location": "Cameroon + 2 more",
+      "source": "ReliefWeb",
+      "posted": "2026-11-02",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4236636/associate-designer"
+    },
+    {
+      "title": "Freelance Copywriter",
+      "score": 30,
+      "reason": "CV shows AI-assisted content and script creation, but no copywriting or SEO writing experience or portfolio. Freelance and project-based, with industry-specific writing expected.",
+      "company": "Coalition Technologies",
+      "location": "Worldwide",
+      "source": "Remotive",
+      "posted": "2026-11-02",
+      "tracks": [
+        "AI Content Creator"
+      ],
+      "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306"
+    },
+    {
+      "title": "AI Developer - Python + AWS Bedrock",
+      "score": 28,
+      "reason": "CV shows only basic Python and AI tool use. It shows no machine learning, AWS Bedrock, REST API development or cloud infrastructure experience, which this role needs.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-21",
+      "tracks": [
+        "AI Automation"
+      ],
+      "url": "https://dailyremote.com/remote-job/ai-developer-python-aws-bedrock-5948318"
+    },
+    {
+      "title": "Protection officer",
+      "score": 25,
+      "reason": "Humanitarian protection role in Borno; CV shows no protection, social work or NGO experience. Only location fits, and the job text is truncated.",
+      "company": "Godiya Cherished Care for Humanitarian Response Initiative (GCCHRI)",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-21",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/protection-officer-godiya-cherished-care-for-humanitarian-response-initiative-gcchri"
+    },
+    {
+      "title": "Nigeria Learning and Development Coordinatortor",
+      "score": 25,
+      "reason": "Requires 2+ years of learning and development experience; CV has user training and data analysis skills but no L&D role.",
+      "company": "One Acre Fund",
+      "location": "Niger",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/nigeria-learning-and-development-coordinatort-one-acre-fund"
+    },
+    {
+      "title": "Finance Executive Intern",
+      "score": 25,
+      "reason": "Excel and records experience is slightly relevant. The role centres on sales cycle management, business plans and accounting (receivables and payables), and the CV shows none of these.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://dailyremote.com/remote-job/finance-executive-intern-5942578"
+    },
+    {
+      "title": "Terms of Reference for Knowledge Products Development Consultancy",
+      "score": 25,
+      "reason": "Case study compendium consultancy on disability inclusion; CV has content creation experience but no development-sector writing or consultancy background. Likely needs senior experience.",
+      "company": "CBM Global",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-19",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4239123/terms-reference-knowledge-products-development-consultancy"
+    },
+    {
+      "title": "HR & Recruitment Intern",
+      "score": 25,
+      "reason": "HR and recruitment internship is entry level, but the CV shows no HR or recruitment experience. Only general admin, records and communication skills carry over.",
+      "company": "Prestigious Consulting Group",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-18",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/hr-and-recruitment-intern-prestigious-consulting-group"
+    },
+    {
+      "title": "NYSC Placement Opportunities",
+      "score": 25,
+      "reason": "Job text gives no role or requirements, so it can't be judged. Also an NYSC placement, and his service is already completed.",
+      "company": "Asamaka Industries Ltd",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/nysc-placement-opportunities-asamaka-industries-ltd"
+    },
+    {
+      "title": "Civic Engagement Officer (Volunteer)",
+      "score": 22,
+      "reason": "Volunteer civic engagement and governance programme role; CV shows teamwork and communication and a volunteer background, but no civic, youth or governance programme experience. Lagos is fine.",
+      "company": "Greener Nigeria Initiative",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/civic-engagement-officer-volunteer-greener-nigeria-initiative"
+    },
+    {
+      "title": "State Program Officers - (Multiple Locations)",
+      "score": 22,
+      "reason": "Supports state-level SRH/PAC interventions. The CV shows coordination and Excel records work but no health programme or field implementation experience.",
+      "company": "Life Spring Development Foundation (LSDF)",
+      "location": "Edo",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/state-program-officers-multiple-locations-life-spring-development-foundation-lsdf"
+    },
+    {
+      "title": "Base and Facilities Officer",
+      "score": 22,
+      "reason": "Maiduguri base logistics and facilities management role; CV has IT support and hardware troubleshooting but no logistics, infrastructure or maintenance management experience. The role also implies independent coordination experience.",
+      "company": "Medecins Sans Frontieres",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-19",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/base-and-facilities-officer-medecins-sans-frontieres-5"
+    },
+    {
+      "title": "Mechanical and Electrical / Electronics Technician Intern",
+      "score": 22,
+      "reason": "Technician internship focused on mechanical and electrical equipment maintenance. His hardware troubleshooting from IT support is a small overlap, but the CV shows no mechanical or electrical skills.",
+      "company": "SLB",
+      "location": "Rivers",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/mechanical-and-electrical-electronics-technician-intern-slb-1"
+    },
+    {
+      "title": "Field Specialist Intern",
+      "score": 22,
+      "reason": "Oilfield field specialist internship needs engineering/technical field background; CV shows IT support and software, not engineering. Only a general technical aptitude overlaps.",
+      "company": "SLB",
+      "location": "Rivers",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/field-specialist-intern-slb-1"
+    },
+    {
+      "title": "Content Writer Intern",
+      "score": 22,
+      "reason": "Requires Mass Communication/PR degree and being based in Lagos, Ibadan, Abuja or Port Harcourt; CV has AI-assisted content and tutorial video experience but wrong degree and base.",
+      "company": "LocalBuka",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-16",
+      "tracks": [
+        "AI Content Creator",
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/content-writer-intern-localbuka-1"
+    },
+    {
+      "title": "Research Manager for Nigeria, based in Abuja",
+      "score": 22,
+      "reason": "Research Manager role needing humanitarian research design, data collection and analysis, and team management. The candidate has a data analysis certificate (SQL, Tableau, Power BI, Excel), but no research management or humanitarian experience.",
+      "company": "IMPACT Initiatives",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-03",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4236727/research-manager-nigeria-based-abuja"
+    },
+    {
+      "title": "DRC People Operations & Duty of Care Associate (Fixed-Term)",
+      "score": 22,
+      "reason": "People operations and duty of care role in DR Congo. The CV shows administrative records and coordination, but no HR or safety experience. The location may also be outside Nigeria, though the listing mentions Nigeria in its list.",
+      "company": "OAF",
+      "location": "DR Congo + 2 more",
+      "source": "ReliefWeb",
+      "posted": "2026-10-28",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4235942/drc-people-operations-duty-care-associate-fixed-term"
+    },
+    {
+      "title": "Endline Evaluation Consultant",
+      "score": 20,
+      "reason": "Endline evaluation consultancy needing mixed-methods M&E expertise; CV shows data analysis coursework only, no evaluation or consulting experience. Field work in Bauchi/Sokoto.",
+      "company": "Plan International",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4239243/endline-evaluation-consultant"
+    },
+    {
+      "title": "State Program Officer",
+      "score": 20,
+      "reason": "Program role for SRH/PAC health interventions with monitoring; CV shows no public health or programme management experience. Job text is partial.",
+      "company": "Life Spring Development Foundation (LSDF)",
+      "location": "Edo",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/state-program-officer-life-spring-development-foundation-lsdf-2"
+    },
+    {
+      "title": "Business Development Intern - International Sales",
+      "score": 20,
+      "reason": "Business development in property and real estate sales isn't shown anywhere in the CV. Only general communication and teamwork transfer.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://dailyremote.com/remote-job/business-development-intern-international-sales-5942573"
+    },
+    {
+      "title": "Field Engineer Intern",
+      "score": 20,
+      "reason": "Field engineering internship focused on oilfield operations and HSE; CV has no engineering or field operations experience. Some NYSC exposure at Ministry of Petroleum Resources, but in IT/records.",
+      "company": "SLB",
+      "location": "Rivers",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/field-engineer-intern-slb"
+    },
+    {
+      "title": "Trainee Engineer",
+      "score": 20,
+      "reason": "Needs an engineering trainee for project management, tender preparation and regulatory compliance. The CV shows a software engineering degree but no relevant engineering, tender or compliance experience.",
+      "company": "Brade Africa",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-11",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/trainee-engineer-brade-africa"
+    },
+    {
+      "title": "Dispensing Associate",
+      "score": 18,
+      "reason": "Warehouse dispensing and documenting of raw materials; CV has records management in Excel and digitisation but no pharma or warehouse experience. Ogun is acceptable for relocation.",
+      "company": "Shalina Healthcare",
+      "location": "Ogun",
+      "source": "MyJobMag",
+      "posted": "2026-11-21",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/dispensing-associate-shalina-healthcare-1"
+    },
+    {
+      "title": "Human Resources Officer",
+      "score": 18,
+      "reason": "HR officer role needing HR policy, contracts and labour law knowledge; CV shows only records management in Excel and coordination with supervisors, no HR experience.",
+      "company": "INTERSOS",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-17",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238737/human-resources-officer"
+    },
+    {
+      "title": "WASH Supervisor",
+      "score": 15,
+      "reason": "Field supervision of WASH activities needs water, sanitation and hygiene and supervisory experience; the CV shows none. Location in Borno fits but is not enough.",
+      "company": "Premiere Urgence Internationale (PUI)",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-21",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/wash-supervisor-premiere-urgence-internationale-pui"
+    },
+    {
+      "title": "Sales Representative",
+      "score": 15,
+      "reason": "Sales role for reproductive health products; CV shows no sales or healthcare sales experience.",
+      "company": "MSI Reproductive Choices",
+      "location": "Bayelsa",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/sales-representative-msi-reproductive-choices-11"
+    },
+    {
+      "title": "Program Manager",
+      "score": 15,
+      "reason": "Strategic leadership of an SRH and quality improvement portfolio needs program management and health sector experience, which the CV does not show. Only general coordination and admin skills overlap.",
+      "company": "Life Spring Development Foundation (LSDF)",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/program-manager-life-spring-development-foundation-lsdf-2"
+    },
+    {
+      "title": "Cloud SysAdmin",
+      "score": 15,
+      "reason": "The role needs OpenStack/Ceph and cloud infrastructure skills the CV doesn't show. Only basic IT support and basic Python overlap.",
+      "company": null,
+      "location": "Worldwide",
+      "source": "DailyRemote",
+      "posted": "2026-11-20",
+      "tracks": [
+        "IT Support"
+      ],
+      "url": "https://dailyremote.com/remote-job/cloud-sys-admin-5938335"
+    },
+    {
+      "title": "NYSC - Inland Operations Assistant",
+      "score": 15,
+      "reason": "NYSC-specific role, but the candidate has already completed NYSC (Aug 2025) so is likely ineligible. Job text is too thin to judge further.",
+      "company": "APM Terminals",
+      "location": "Rivers",
+      "source": "MyJobMag",
+      "posted": "2026-11-11",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/nysc-inland-operations-assistant-apm-terminals"
+    },
+    {
+      "title": "Education in Emergencies Specialist, OPT",
+      "score": 12,
+      "reason": "Leads a national Education Country Programme in emergencies; CV shows no education programming, humanitarian or senior management experience. Job text is also truncated.",
+      "company": "Plan International",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/education-in-emergencies-specialist-opt-plan-international-usa"
+    },
+    {
+      "title": "Quality Assurance Specialist",
+      "score": 12,
+      "reason": "Requires QA systems for SRH, PAC and maternal health services; the CV has no health, clinical or quality assurance background.",
+      "company": "Life Spring Development Foundation (LSDF)",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/quality-assurance-specialist-life-spring-development-foundation-lsdf-1"
+    },
+    {
+      "title": "Senior Project Integration Manager",
+      "score": 12,
+      "reason": "Senior role in Maiduguri leading integrated programming/QA for OCHA/NHF projects; CV shows no programme management or NGO experience, and seniority is far above the candidate's level.",
+      "company": "International Rescue Committee (IRC)",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-19",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/senior-project-integration-manager-international-rescue-committee-irc"
+    },
+    {
+      "title": "Terms of Reference: Eye Health Integration Consultant",
+      "score": 12,
+      "reason": "Part-time consultancy for eye health integration in a primary healthcare pilot, needing health programme and clinical coordination skills. The CV shows no health sector experience, though the Adamawa location is acceptable.",
+      "company": "Hollows Foundation",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-05",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4237084/terms-reference-eye-health-integration-consultant"
+    },
+    {
+      "title": "Programme Manager, Customs - TradeMark Africa - Nigeria",
+      "score": 10,
+      "reason": "Programme Manager role requiring customs technical expertise, budget and contract management, and supervising staff. The CV shows none of this and no management experience.",
+      "company": "DRS",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-11",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238027/programme-manager-customs-trademark-africa-nigeria"
+    },
+    {
+      "title": "Junior Legal and Compliance Officer",
+      "score": 8,
+      "reason": "Requires legal, compliance and governance skills. The CV shows none of these and no relevant experience.",
+      "company": "Women Impacting Nigeria(WIN)",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-21",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/junior-legal-and-compliance-officer-women-impacting-nigeria-win"
+    },
+    {
+      "title": "WASH Program Manager",
+      "score": 8,
+      "reason": "Senior WASH programme management role; CV shows no WASH, management or humanitarian experience.",
+      "company": "Premiere Urgence Internationale (PUI)",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/wash-program-manager-premiere-urgence-internationale-pui"
+    },
+    {
+      "title": "Consultant for E-Motive Master Trainer",
+      "score": 8,
+      "reason": "Master trainer consultancy for a clinical e-MOTIVE health intervention. The CV has user training and tutorial creation but no clinical or obstetric background. The job text is thin.",
+      "company": "Jhpiego - John Hopkins University",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/consultant-for-e-motive-master-trainer-jhpiego"
+    },
+    {
+      "title": "Human Resources Manager",
+      "score": 8,
+      "reason": "Senior HR management role needing HR policy and labour law experience; CV has none, only admin records digitisation.",
+      "company": "INTERSOS",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-17",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238740/human-resources-manager"
+    },
+    {
+      "title": "Governance Coordinator, Calabar",
+      "score": 8,
+      "reason": "Governance coordinator for a conservation project; CV shows no governance, conservation or programme coordination experience. Text is thin on requirements.",
+      "company": "WCS",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-17",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238666/governance-coordinator-calabar"
+    },
+    {
+      "title": "NYSC Corps Member",
+      "score": 8,
+      "reason": "Requires a serving female NYSC corps member. The CV shows he is male-neutral on record but has already completed service (Aug 2025), so he does not meet the stated requirement.",
+      "company": "EMEL",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/nysc-corps-member-emel"
+    },
+    {
+      "title": "Mental Health and Psychosocial Support Flying Manager - Nigeria - M/F",
+      "score": 8,
+      "reason": "Mental health and psychosocial support flying manager role; the CV shows no clinical, psychosocial or humanitarian management experience.",
+      "company": "ALIMA",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-12",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238085/mental-health-and-psychosocial-support-flying-manager-nigeria-mf"
+    },
+    {
+      "title": "2027 PremiumTrust Bank Graduate Trainee Programme",
+      "score": 8,
+      "reason": "Requires candidates not older than 24; the CV's timeline (WASSCE 2019, degree 2023, NYSC 2025) suggests the candidate likely exceeds this, so the age limit probably rules them out. The 2:1 degree and completed NYSC fit, but the CGPA of 3.02 is likely Second Class Upper only marginally.",
+      "company": "Premium Trust Bank",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-12",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/2027-premiumtrust-bank-graduate-trainee-programme-premium-trust-bank"
+    },
+    {
+      "title": "NYSC Associate",
+      "score": 8,
+      "reason": "Role centres on legal research on case law and statutes. The CV shows no legal background.",
+      "company": "ECLAT HR Consulting",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-10",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/nysc-associate-eclat-hr-consulting"
+    },
+    {
+      "title": "Zambia Trial Supervisor (Fixed-Term)",
+      "score": 8,
+      "reason": "Field-based agronomic trials supervisor in Zambia. The CV shows no agronomy or field trial experience, and the role is based in Zambia, outside Nigeria.",
+      "company": "OAF",
+      "location": "Nigeria + 1 more",
+      "source": "ReliefWeb",
+      "posted": "2026-10-28",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4235938/zambia-trial-supervisor-fixed-term"
+    },
+    {
+      "title": "Service / Quality Improvement Officer",
+      "score": 5,
+      "reason": "Clinical mentoring and supportive supervision in a health technical area; CV has no clinical or health programme background.",
+      "company": "Jhpiego - John Hopkins University",
+      "location": "All",
+      "source": "MyJobMag",
+      "posted": "2026-11-21",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/service-quality-improvement-officer-jhpiego-1"
+    },
+    {
+      "title": "Request for Proposal - Consultancy for Developing a Management Plan for Cross River National Park",
+      "score": 5,
+      "reason": "Park management plan consultancy needing conservation planning expertise; nothing in the CV matches.",
+      "company": "WCS",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-18",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238931/request-proposal-consultancy-developing-management-plan-cross-river-national-park"
+    },
+    {
+      "title": "Graduate Engineer Trainee",
+      "score": 5,
+      "reason": "Requires Electrical Engineering degree and residence in Ikorodu/Ketu/Ogijo; candidate has a Software Engineering degree and is not in that area.",
+      "company": "African Industries Group (AIG)",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/graduate-engineer-trainee-african-industries-group-aig-4"
+    },
+    {
+      "title": "Anti-corruption and Investigations Adviser Nigeria Abuja",
+      "score": 5,
+      "reason": "Requires professional investigator experience in anti-corruption and misconduct cases. The CV shows no investigations, legal or compliance background.",
+      "company": "NRC",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-09",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4237512/anti-corruption-and-investigations-adviser-nigeria-abuja"
+    },
+    {
+      "title": "Finance Lead – RRISE Program",
+      "score": 4,
+      "reason": "Senior finance leadership role needing donor compliance and financial reporting expertise; CV has only Excel records work and no finance background.",
+      "company": "International Rescue Committee (IRC)",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-19",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/finance-lead-rrise-program-international-rescue-committee-irc"
+    },
+    {
+      "title": "23305 Programme Manager (Immigration and Border Governance, Migration Governance, and Labour Mobility) (P)",
+      "score": 4,
+      "reason": "Senior IOM programme manager role in migration governance needing years of policy and programme experience; CV has none.",
+      "company": "IOM",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-13",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238211/23305-programme-manager-immigration-and-border-governance-migration-governance-and-labour-mobility-p"
+    },
+    {
+      "title": "NIGERIA - FINANCE HEAD OF DEPARTMENT (M/F) - ABUJA",
+      "score": 4,
+      "reason": "Senior finance head role in Abuja needing finance management experience; the CV shows only Excel records work and no finance background.",
+      "company": "SI",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-10-28",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4236089/nigeria-finance-head-department-mf-abuja"
+    },
+    {
+      "title": "Nurse",
+      "score": 3,
+      "reason": "Nursing role needs clinical qualifications and licence; CV has none (software engineering and IT support).",
+      "company": "Godiya Cherished Care for Humanitarian Response Initiative (GCCHRI)",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-21",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/nurse-godiya-cherished-care-for-humanitarian-response-initiative-gcchri"
+    },
+    {
+      "title": "Assistant Technical Officer, Nursing and Midwifery (Banki)",
+      "score": 3,
+      "reason": "Clinical nursing and midwifery role; the CV has no nursing qualification or clinical experience. Location in Borno doesn't help.",
+      "company": "FHI 360",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/assistant-technical-officer-nursing-and-midwifery-banki-fhi-360"
+    },
+    {
+      "title": "Assistant Technical Officer, Nursing and Midwifery (Konduga)",
+      "score": 3,
+      "reason": "Clinical nursing and midwifery role; the CV has no nursing qualification or clinical experience. Location in Borno doesn't help.",
+      "company": "FHI 360",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/assistant-technical-officer-nursing-and-midwifery-konduga-fhi-360"
+    },
+    {
+      "title": "Assistant Technical Officer, Nursing and Midwifery (Ngala)",
+      "score": 3,
+      "reason": "Requires nursing and midwifery clinical care; the CV shows IT support and no clinical qualifications. Borno location is fine but the skills do not match.",
+      "company": "FHI 360",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/assistant-technical-officer-nursing-and-midwifery-ngala-fhi-360"
+    },
+    {
+      "title": "Assistant Technical Officer, Nursing and Midwifery (Damasak)",
+      "score": 3,
+      "reason": "Requires nursing and midwifery clinical care; the CV shows no clinical training or experience. Location is not a problem but the skills do not match.",
+      "company": "FHI 360",
+      "location": "Borno",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/assistant-technical-officer-nursing-and-midwifery-damasak-fhi-360"
+    },
+    {
+      "title": "State Clinical Training Officer (SCTO) - Nasarawa",
+      "score": 3,
+      "reason": "Clinical training of family planning providers needs clinical qualifications that the CV does not show. Only general training and user support experience overlaps.",
+      "company": "MSI Reproductive Choices",
+      "location": "Nasarawa",
+      "source": "MyJobMag",
+      "posted": "2026-11-19",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/state-clinical-training-officer-scto-nasarawa-msi-reproductive-choices"
+    },
+    {
+      "title": "State Clinical Training Officer (SCTO) - Katsina",
+      "score": 3,
+      "reason": "Clinical training of family planning providers needs clinical qualifications that the CV does not show. Only general training and user support experience overlaps.",
+      "company": "MSI Reproductive Choices",
+      "location": "Katsina",
+      "source": "MyJobMag",
+      "posted": "2026-11-19",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/state-clinical-training-officer-scto-katsina-msi-reproductive-choices"
+    },
+    {
+      "title": "Country Director / Strategic Expert - TradeMark Africa - Nigeria",
+      "score": 3,
+      "reason": "Country Director role needing senior strategy, budget accountability and donor/government representation. This is far beyond the candidate's entry-level experience.",
+      "company": "DRS",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-11",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4238026/country-director-strategic-expert-trademark-africa-nigeria"
+    },
+    {
+      "title": "Reserve Director",
+      "score": 3,
+      "reason": "Reserve Director role in wildlife conservation and protected-area management. The CV shows no conservation or leadership experience.",
+      "company": "WCS",
+      "location": "Nigeria",
+      "source": "ReliefWeb",
+      "posted": "2026-11-10",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://reliefweb.int/job/4237700/reserve-director"
+    },
+    {
+      "title": "Country Director",
+      "score": 2,
+      "reason": "Country Director is a senior leadership role needing many years of experience; the CV is entry-level with no leadership experience.",
+      "company": "TechnoServe",
+      "location": "Abuja",
+      "source": "MyJobMag",
+      "posted": "2026-11-20",
+      "tracks": [
+        "NGO"
+      ],
+      "url": "https://www.myjobmag.com/job/country-director-technoserve-1"
+    },
+    {
+      "title": "Physiotherapist Intern (NYSC)",
+      "score": 2,
+      "reason": "Physiotherapy role needing a physiotherapy qualification, which the CV does not show at all.",
+      "company": "Marigold Hospital and Critical Care Center",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-17",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/physiotherapist-intern-nysc-marigold-hospital-and-critical-care-center"
+    },
+    {
+      "title": "Post-NYSC Pharmacist",
+      "score": 2,
+      "reason": "Requires a pharmacist qualification, which the CV does not show at all.",
+      "company": "Castville Solutions",
+      "location": "Lagos",
+      "source": "MyJobMag",
+      "posted": "2026-11-10",
+      "tracks": [
+        "Graduate trainee"
+      ],
+      "url": "https://www.myjobmag.com/job/post-nysc-pharmacist-castville-solutions"
+    }
+  ]
+}

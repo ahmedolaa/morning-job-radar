@@ -1,0 +1,36 @@
+{
+  "_note": "Edit freely. Keywords are case-insensitive regex fragments matched on whole words in title + description.",
+  "tracks": {
+    "IT Support": ["it support", "help ?desk", "service desk", "desktop support", "technical support", "tech support", "it technician", "it officer", "it assistant", "system administrator", "sysadmin", "network (support|admin\\w*|engineer)", "ict (officer|support|assistant)", "end.user support"],
+    "AI Automation": ["ai automation", "automation (specialist|engineer|developer|expert)", "workflow automation", "no.code", "low.code", "zapier", "make\\.com", "n8n", "ai agent\\w*", "prompt engineer\\w*", "llm", "chatgpt", "generative ai", "ai (specialist|engineer|developer|trainer|operations)", "rpa"],
+    "AI Content Creator": ["content creat\\w*", "ai content", "content (writer|strategist|producer|marketer|specialist)", "copywrit\\w*", "social media (manager|executive|specialist|officer)", "video editor", "ugc", "digital content"],
+    "Graduate trainee": ["graduate trainee", "graduate (programme|program|intern\\w*)", "management trainee", "trainee", "entry.level", "fresh graduate", "nysc", "internship", "intern"],
+    "NGO": ["ngo", "non.?profit", "humanitarian", "programme (officer|assistant)", "program (officer|assistant)", "m&e", "monitoring and evaluation", "meal (officer|assistant)", "data (officer|clerk|assistant)", "information management", "field (officer|assistant)"]
+  },
+  "always_track": {
+    "ReliefWeb": "NGO",
+    "MyJobMag NGO": "NGO"
+  },
+  "location": {
+    "nigeria_words": ["nigeria", "maiduguri", "borno", "abuja", "lagos", "kano", "kaduna", "port harcourt", "ibadan", "yola", "adamawa", "yobe", "damaturu", "jos", "plateau", "enugu", "benin", "owerri", "calabar", "uyo", "ilorin", "abeokuta", "ogun", "oyo", "rivers", "delta", "anambra", "bauchi", "gombe", "sokoto", "katsina", "zamfara", "kebbi", "niger state", "minna", "kogi", "lokoja", "nasarawa", "benue", "makurdi", "taraba", "jalingo", "ekiti", "osun", "ondo", "akwa ibom", "cross river", "bayelsa", "imo", "abia", "ebonyi", "edo", "kwara", "fct"],
+    "remote_ok_words": ["worldwide", "anywhere", "global", "africa", "emea", "nigeria", "international"],
+    "remote_words": ["remote", "work from home", "wfh", "hybrid"]
+  },
+  "sources": {
+    "remotive": {
+      "feeds": ["information-technology", "artificial-intelligence", "customer-service", "writing", "marketing", "all-others"]
+    },
+    "myjobmag": {
+      "pages": ["/jobs-by-field/information-technology", "/jobs-by-field/graduate-jobs", "/jobs-by-industry/ngo", "/jobs-by-type/remote"],
+      "max_pages": 2
+    },
+    "dailyremote": {
+      "worldwide_pages": 4,
+      "category_pages": ["/remote-it-support-jobs", "/remote-help-desk-jobs", "/remote-ai-jobs", "/remote-content-creator-jobs"]
+    },
+    "reliefweb": {
+      "listing": "https://reliefweb.int/jobs?advanced-search=%28C175%29",
+      "max_details": 25
+    }
+  }
+}

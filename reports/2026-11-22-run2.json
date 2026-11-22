@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "site": "Morning Job Radar 2026-11-22-run2",
+    "description": "0 new jobs",
+    "source_url": "Sources: ReliefWeb, MyJobMag, Remotive, DailyRemote",
+    "scraped_at": "2026-11-22T16:55:17",
+    "items_seen": 305,
+    "duplicates_removed": 120,
+    "filtered_out": {
+      "no matching track": 184,
+      "location": 1
+    },
+    "pages_fetched": 4,
+    "requests_made": 4,
+    "cache_hits": 23,
+    "stopped_because": "finished",
+    "method": "polite requests (WAT scraper PoliteFetcher)",
+    "extractor": "radar source modules",
+    "dedupe_key": [
+      "canonical link",
+      "title + company"
+    ],
+    "seconds": 44,
+    "user_agent": "WATScraper/1.0 (+https://github.com/ahmedolaa)",
+    "notes": [
+      "No new jobs since last run.",
+      "ReliefWeb: 20 found / 20 match / 0 new · MyJobMag: 153 found / 82 match / 0 new · Remotive: 10 found / 4 match / 0 new · DailyRemote: 122 found / 13 match / 0 new",
+      "Scoring: skipped (--no-score)",
+      "'Duplicates removed' includes jobs already shown in an earlier report."
+    ],
+    "missing_values": {
+      "title": 0,
+      "score": 0,
+      "reason": 0,
+      "company": 0,
+      "location": 0,
+      "source": 0,
+      "posted": 0,
+      "tracks": 0,
+      "url": 0
+    }
+  },
+  "columns": [
+    {
+      "key": "title",
+      "label": "Job",
+      "type": "text",
+      "width": 40
+    },
+    {
+      "key": "score",
+      "label": "Score",
+      "type": "number",
+      "width": 8
+    },
+    {
+      "key": "reason",
+      "label": "Why",
+      "type": "text",
+      "width": 60
+    },
+    {
+      "key": "company",
+      "label": "Company",
+      "type": "text",
+      "width": 24
+    },
+    {
+      "key": "location",
+      "label": "Location",
+      "type": "text",
+      "width": 18
+    },
+    {
+      "key": "source",
+      "label": "Source",
+      "type": "text",
+      "width": 12
+    },
+    {
+      "key": "posted",
+      "label": "Posted",
+      "type": "text",
+      "width": 11
+    },
+    {
+      "key": "tracks",
+      "label": "Track",
+      "type": "list",
+      "width": 18
+    },
+    {
+      "key": "url",
+      "label": "Link",
+      "type": "url",
+      "width": 40
+    }
+  ],
+  "items": []
+}
