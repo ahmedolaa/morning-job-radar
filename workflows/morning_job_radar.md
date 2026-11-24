@@ -25,6 +25,19 @@ Hand-test one piece:
 .venv\Scripts\python tools\score_jobs.py            scores 3 sample jobs
 ```
 
+## Schedule (Windows Task Scheduler)
+- **Task "Morning Job Radar"** runs daily at 09:00 (the laptop is on WAT, UTC+1).
+  - "Run as soon as possible after a missed start" is on. A missed run starts once, when the laptop is back on and Ahmed is logged in.
+  - Starts and keeps running on battery.
+  - 1 h time limit, and only one copy runs at a time.
+  - Runs only while Ahmed is logged in (needed for the browser and the `claude` login).
+- **Chain:** `wscript.exe run_radar_hidden.vbs` (no window) → `run_radar.cmd` (adds the npm and node folders to PATH, runs Python with `-u`) → `tools\run_radar.py`. The log is `.tmp\scheduler.log`.
+- **Check it exists:** `Get-ScheduledTask -TaskName "Morning Job Radar" | Get-ScheduledTaskInfo`, or open Task Scheduler and find it in the Library.
+- **Run it now:** `Start-ScheduledTask -TaskName "Morning Job Radar"`.
+- **Remove it:** `Unregister-ScheduledTask -TaskName "Morning Job Radar"`.
+- **Task history:** it's off on this laptop, so `.tmp\scheduler.log` is the record of what ran.
+- **Result 0 isn't proof:** `LastTaskResult 0` alone doesn't prove the radar ran. Confirm a new "run start" line in the log.
+
 ## What happens
 1. **Fetch.** Each source runs on its own, so one failure never stops the run. Failed sources are retried once after 30 s with a fresh fetcher, which re-reads robots.txt.
 2. **Filter** (`filter_jobs.py`).
@@ -69,4 +82,7 @@ Not used: Jobberman (blocks job pages), HotNigerianJobs (blocks AI bots).
 - 2026-11-22: The radar's helper package is `tools/lib`, not `tools/common`. A `common` package would shadow the scraper's `common` and break the import.
 - 2026-11-22: DailyRemote's robots.txt timed out once. That correctly counts as disallow-all (RFC 9309), so the run now retries failed sources once after 30 s.
 - 2026-11-22: On MyJobMag, a location of "All" or "Niger" (Niger State) still means Nigeria. ReliefWeb's "Cameroon + 2 more" comes from the Nigeria listing, so it includes Nigeria. Both sources count as Nigeria by construction.
+- 2026-11-22: The first scheduled run used a visible `cmd` window and ended with `0xC000013A` (console closed or Ctrl+C). We switched to a hidden launcher.
+- 2026-11-23: `conhost.exe --headless` as the task action exits without running anything, yet reports result 0. A `wscript` + `.vbs` launcher (window style 0, waits for exit) works.
+- 2026-11-23: Catch-up confirmed: the laptop was off at 09:00, and the task started at 10:03 when it came back on.
 - 2026-11-22: Many DailyRemote jobs hide the company ("Company hidden"). The company is left blank, never guessed.
