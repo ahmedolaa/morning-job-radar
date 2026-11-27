@@ -22,6 +22,7 @@ Remote, Maiduguri, or anywhere else in Nigeria (he would relocate). Not abroad.
 | MyJobMag (myjobmag.com) | Nigerian companies, graduate roles | Never use addresses with "?" (`Disallow: /*?`). Use category pages. |
 | Remotive (remotive.com/api/remote-jobs) | Remote tech and AI jobs | Official API. Personal use only, link back to each job, never republish. |
 | DailyRemote (dailyremote.com) | Remote jobs | Only /apply/ and checkout are blocked. |
+| Ingawa Job Bank (jobbank.ingawafellowship.org/jobs) | Nigerian jobs. **Only graduate trainee titles are kept** ("Graduate Trainee", "Graduate Intern", "Trainee", "Entry level graduate programme"); all its other jobs are ignored. | Added 2026-11-27. No real robots.txt (the URL returns the app's HTML, so there are no rules); re-checked every run anyway. The page is a JavaScript app, so it is rendered and driven (search box, Next button, "Copy job link") in a headless browser using the scraper's render code. Public pages only: never call the site's hidden API directly. |
 
 Not used: Jobberman (blocks /job/ pages and pagination), HotNigerianJobs (blocks AI bots such as ClaudeBot; we respect the owner's intent).
 

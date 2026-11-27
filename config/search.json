@@ -12,7 +12,7 @@
     "MyJobMag NGO": "NGO"
   },
   "location": {
-    "nigeria_words": ["nigeria", "maiduguri", "borno", "abuja", "lagos", "kano", "kaduna", "port harcourt", "ibadan", "yola", "adamawa", "yobe", "damaturu", "jos", "plateau", "enugu", "benin", "owerri", "calabar", "uyo", "ilorin", "abeokuta", "ogun", "oyo", "rivers", "delta", "anambra", "bauchi", "gombe", "sokoto", "katsina", "zamfara", "kebbi", "niger state", "minna", "kogi", "lokoja", "nasarawa", "benue", "makurdi", "taraba", "jalingo", "ekiti", "osun", "ondo", "akwa ibom", "cross river", "bayelsa", "imo", "abia", "ebonyi", "edo", "kwara", "fct"],
+    "nigeria_words": ["nigeria", "maiduguri", "borno", "abuja", "lagos", "kano", "kaduna", "port harcourt", "ibadan", "yola", "adamawa", "yobe", "damaturu", "jos", "plateau", "enugu", "benin", "owerri", "calabar", "uyo", "ilorin", "abeokuta", "ogun", "oyo", "rivers", "delta", "anambra", "bauchi", "gombe", "sokoto", "katsina", "zamfara", "kebbi", "niger state", "minna", "kogi", "lokoja", "nasarawa", "benue", "makurdi", "taraba", "jalingo", "ekiti", "osun", "ondo", "akwa ibom", "cross river", "bayelsa", "imo", "abia", "ebonyi", "edo", "kwara", "fct", "ikeja", "lekki", "ikoyi", "victoria island", "apapa", "ajah", "yaba", "surulere", "ikorodu", "agege", "oshodi", "festac", "ota", "sagamu", "akure", "warri", "asaba", "onitsha", "nnewi", "aba", "umuahia", "awka", "ado-ekiti", "osogbo", "ile-ife", "zaria", "nsukka", "suleja", "federal capital"],
     "remote_ok_words": ["worldwide", "anywhere", "global", "africa", "emea", "nigeria", "international"],
     "remote_words": ["remote", "work from home", "wfh", "hybrid"]
   },
@@ -31,6 +31,17 @@
     "reliefweb": {
       "listing": "https://reliefweb.int/jobs?advanced-search=%28C175%29",
       "max_details": 25
+    },
+    "ingawa": {
+      "_note": "JavaScript site, driven in a headless browser. ONLY titles matching only_titles are kept from this source (graduate trainee roles); the track keywords above are not used for it.",
+      "search_terms": ["graduate", "trainee"],
+      "max_pages": 40,
+      "max_minutes": 12,
+      "only_titles": [
+        "\\btrainees?\\b",
+        "\\bgraduate\\b.*\\b(intern|interns|internships?|programmes?|programs?|scheme)\\b",
+        "\\bentry.level\\b.*\\bgraduate\\b"
+      ]
     }
   }
 }

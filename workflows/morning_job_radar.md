@@ -56,7 +56,9 @@ Hand-test one piece:
    - Output is `reports/YYYY-MM-DD.html` (+ `.json`). Later runs the same day write `-run2`, `-run3` …, so the morning report is never overwritten.
 6. **Memory.** Jobs go into `data/seen_jobs.json` **after** the report is written (skipped with `--dry-run`).
 
-Exit codes: `0` ok · `1` report could not be written · `2` every source failed.
+Before fetching, the run waits up to 10 min for the internet (a plain TCP connection to a source's server, no web request). A catch-up run often starts before Wi-Fi is back.
+
+Exit codes: `0` ok · `1` report could not be written · `2` every source failed · `3` no internet after 10 min.
 
 ## Sources and their rules (robots.txt re-checked 2026-11-22)
 | Source | How we read it | Rules |
@@ -65,6 +67,8 @@ Exit codes: `0` ok · `1` report could not be written · `2` every source failed
 | MyJobMag | Category pages in `config/search.json`, path pagination `/<page>/2` | **Never** an address with `?` (`Disallow: /*?`). The tool asserts this |
 | Remotive | Category RSS feeds `remotive.com/remote-jobs/feed/<category>` | **`/api/*` and `/*search=` are disallowed in robots.txt**, so the API in DESIGN.md is not used. Personal use only, every job links back to Remotive, never republish |
 | DailyRemote | `/remote-worldwide-jobs?page=1..4` + category pages, keeping only Worldwide/Africa/Nigeria | Only `/apply/`, `/resume-builder/` and checkout are blocked |
+
+| Ingawa Job Bank | JavaScript app, driven in a headless browser (the scraper's `BrowserFetcher.open()`): type each `search_terms` word into the search box, read the cards, click Next to the last page. Each kept job's link comes from its own "Copy job link" button (`/jobs/<id>`) | **Only graduate-trainee titles** (`only_titles` in config); the track keywords are not used for it. No real robots.txt (it returns the app's HTML, so no rules), still checked every run. Never call the site's hidden API. Ad/analytics hosts aren't loaded. `max_minutes` caps the time it can take |
 
 Not used: Jobberman (blocks job pages), HotNigerianJobs (blocks AI bots).
 
@@ -85,4 +89,11 @@ Not used: Jobberman (blocks job pages), HotNigerianJobs (blocks AI bots).
 - 2026-11-22: The first scheduled run used a visible `cmd` window and ended with `0xC000013A` (console closed or Ctrl+C). We switched to a hidden launcher.
 - 2026-11-23: `conhost.exe --headless` as the task action exits without running anything, yet reports result 0. A `wscript` + `.vbs` launcher (window style 0, waits for exit) works.
 - 2026-11-23: Catch-up confirmed: the laptop was off at 09:00, and the task started at 10:03 when it came back on.
+- 2026-11-27: The scheduled catch-up run (10:05) failed with every source showing "robots.txt does not allow … (rule 'Disallow: /')". That's the fetcher's message when robots.txt is **unreachable**, which per the RFC means disallow-all; the sites weren't actually blocking us. The laptop had just woken and Wi-Fi wasn't up, and a 30 s retry wasn't enough. Fix: `wait_for_network()` (up to 10 min) before fetching. If every source shows 'Disallow: /' at once, suspect the network first.
+- 2026-11-27: Ingawa's app file (597 KB) is served at ~2–3 KB/s, so the page took 40–60 s+ to load and sometimes timed out. It's marked `immutable`, so a persistent browser profile (`.tmp/browser-profile-ingawa`, scraper `profile_dir=`) caches it after the first download.
+- 2026-11-27: On Ingawa, the same job title can start two pages in a row, so "first title changed" missed page 13. Pages are now tracked by the site's own "Page N of M" text plus all titles, and a partly-read source shows "INCOMPLETE: …" in the report instead of failing silently.
+- 2026-11-27: Ingawa job cards have no `<a>` links. Back resets the search, so the link comes from each card's "Copy job link" button (clipboard permission granted in the browser).
+- 2026-11-27: On Ingawa, a third-party logo image never finishes, so "load" never fires. Open with `domcontentloaded` + wait for the cards.
+- 2026-11-27: Ingawa's search results are ordered by relevance, not date, so every page is read each run. They aren't cached (the URL never changes while paging).
+- 2026-11-27: A Google anchor ad covered Ingawa's buttons. Normal clicks retried until timeout and the first test took 84 min. Fixes: don't load ad/analytics hosts (`block=`), use JS `dispatch_event` clicks with 10 s step timeouts, and a `max_minutes` budget.
 - 2026-11-22: Many DailyRemote jobs hide the company ("Company hidden"). The company is left blank, never guessed.

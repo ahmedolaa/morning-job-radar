@@ -15,15 +15,29 @@ def _rx(words):
 
 
 class JobFilter:
+    # Sources with their own title-only rule (config sources.<key>.only_titles).
+    # For these, ONLY that rule decides; the general track keywords are ignored.
+    TITLE_ONLY = {"Ingawa Job Bank": ("ingawa", "Graduate trainee")}
+    # Nigerian job sites where a blank location still means Nigeria.
+    BLANK_IS_NIGERIA = {"Ingawa Job Bank"}
+
     def __init__(self, config):
         self.tracks = {name: _rx(words) for name, words in config["tracks"].items()}
+        self.title_only = {}
+        for source, (key, track) in self.TITLE_ONLY.items():
+            words = config["sources"].get(key, {}).get("only_titles")
+            if words:
+                self.title_only[source] = (re.compile("|".join(f"(?:{w})" for w in words), re.I), track)
         loc = config["location"]
         self.nigeria = _rx([re.escape(w) for w in loc["nigeria_words"]])
         self.remote_ok = _rx([re.escape(w) for w in loc["remote_ok_words"]])
         self.remote = _rx([re.escape(w) for w in loc["remote_words"]])
 
     def tracks_for(self, job):
-        found = [name for name, rx in self.tracks.items() if rx.search(job.title or "")]
+        if job.source in self.title_only:
+            rx, track = self.title_only[job.source]
+            return [track] if rx.search(job.title or "") else []
+        found =[name for name, rx in self.tracks.items() if rx.search(job.title or "")]
         if not found:
             text = job.description or ""
             found = [name for name, rx in self.tracks.items() if len(rx.findall(text)) >= 2]
@@ -41,6 +55,8 @@ class JobFilter:
     def location_ok(self, job):
         loc = job.location or ""
         if job.source in self.NIGERIA_SOURCES or self.nigeria.search(loc):
+            return True, "Nigeria"
+        if not loc and job.source in self.BLANK_IS_NIGERIA:
             return True, "Nigeria"
         if job.remote or self.remote.search(loc):
             region = self.COUNTRY_NOT_REGION.sub("", loc)

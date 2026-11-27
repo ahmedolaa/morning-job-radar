@@ -6,7 +6,7 @@
 fetch all sources -> filter (track + location) -> dedupe -> keep only NEW jobs
 -> score vs CV -> write reports/<date>.html -> mark jobs as seen -> open report.
 
-Exit codes: 0 ok | 1 report could not be written | 2 every source failed
+Exit codes: 0 ok | 1 report could not be written | 2 every source failed | 3 no internet
 """
 
 import argparse
@@ -22,9 +22,36 @@ from lib.fetch import ROOT, ScrapeStop, get_fetcher  # noqa: E402
 from lib.fetch import PoliteFetcher  # noqa: E402,F401
 import filter_jobs  # noqa: E402
 import seen as seen_mod  # noqa: E402
-from sources import dailyremote, myjobmag, reliefweb, remotive  # noqa: E402
+from sources import dailyremote, ingawa, myjobmag, reliefweb, remotive  # noqa: E402
 
-SOURCES = {"reliefweb": reliefweb, "myjobmag": myjobmag, "remotive": remotive, "dailyremote": dailyremote}
+NET_CHECK_HOSTS = ["reliefweb.int", "www.myjobmag.com", "remotive.com"]
+
+
+def wait_for_network(max_minutes=10, every_s=30) -> bool:
+    """Wait until the internet is up (DNS + a TCP connection on port 443).
+
+    A catch-up run starts the moment the laptop wakes, often before Wi-Fi is
+    connected. Then every robots.txt is unreachable, which counts as
+    "disallow all", and the whole run fails (happened 2026-11-27). This check
+    makes no HTTP request, so no page or robots.txt is fetched.
+    """
+    import socket
+    deadline = time.time() + max_minutes * 60
+    while True:
+        for host in NET_CHECK_HOSTS:
+            try:
+                socket.create_connection((host, 443), timeout=10).close()
+                return True
+            except OSError:
+                pass
+        if time.time() >= deadline:
+            return False
+        print(f"no internet yet - checking again in {every_s} s")
+        time.sleep(every_s)
+
+
+SOURCES = {"reliefweb": reliefweb, "myjobmag": myjobmag, "remotive": remotive,
+           "dailyremote": dailyremote, "ingawa": ingawa}
 
 
 def main(argv=None):
@@ -37,7 +64,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     t0 = time.time()
-    config = json.loads((ROOT / "config" / "search.json").read_text(encoding="utf-8"))
+    if not wait_for_network():
+        print("No internet after 10 minutes - no report written.")
+        return 3
+    config =json.loads((ROOT / "config" / "search.json").read_text(encoding="utf-8"))
     seen = seen_mod.load()
     fetcher = get_fetcher()
     status, all_jobs = {}, []
@@ -47,8 +77,11 @@ def main(argv=None):
         try:
             jobs = mod.fetch_jobs(f, config, seen=set(seen))
             status[mod.NAME] = {"found": len(jobs)}
+            problems = list(getattr(mod, "LAST_PROBLEMS", []) or [])
+            if problems:                          # partial read: keep the jobs, say so in the report
+                status[mod.NAME]["warning"] = "; ".join(problems)
             all_jobs.extend(jobs)
-            print(f"[{mod.NAME}] {len(jobs)} jobs")
+            print(f"[{mod.NAME}] {len(jobs)} jobs" + (f"  INCOMPLETE: {'; '.join(problems)}" if problems else ""))
         except ScrapeStop as e:
             status[mod.NAME] = {"error": f"{type(e).__name__}: {e}"}
             print(f"[{mod.NAME}] FAILED: {e}")
@@ -98,7 +131,9 @@ def main(argv=None):
         score_note = f"{st['scored']} scored, {st['failed']} not scored (model {score_jobs.MODEL})"
 
     src_line = " · ".join(
-        f"{n}: {s['found']} found / {s['match']} match / {s['new']} new" if "found" in s else f"{n}: FAILED ({s['error'][:300]})"
+        (f"{n}: {s['found']} found / {s['match']} match / {s['new']} new"
+         + (f" (INCOMPLETE: {s['warning'][:200]})" if s.get("warning") else ""))
+        if "found" in s else f"{n}: FAILED ({s['error'][:300]})"
         for n, s in status.items())
     meta = {
         "description": f"{len(new)} new jobs" + (" (dry run)" if a.dry_run else ""),
