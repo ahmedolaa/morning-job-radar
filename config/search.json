@@ -37,11 +37,21 @@
       "search_terms": ["graduate", "trainee"],
       "max_pages": 40,
       "max_minutes": 12,
+      "_rules_note": "Decided with Ahmed 2026-11-27. Keep a title if it matches any only_titles AND no exclude_titles; drop jobs posted more than max_age_days ago (Ingawa only).",
       "only_titles": [
         "\\btrainees?\\b",
+        "\\btraineeships?\\b",
         "\\bgraduate\\b.*\\b(intern|interns|internships?|programmes?|programs?|scheme)\\b",
-        "\\bentry.level\\b.*\\bgraduate\\b"
-      ]
+        "\\bentry.level\\b.*\\bgraduate\\b",
+        "\\bentry.level\\b.*\\btraining\\s+(programmes?|programs?)\\b",
+        "\\bgraduate\\s+recruitments?\\b",
+        "\\bgraduate\\s+career\\s+opportunit(y|ies)\\b",
+        "\\bgraduate\\s+engineers?\\b"
+      ],
+      "exclude_titles": [
+        "^(?!.*\\bgraduates?\\b).*\\b(intern|interns|internships?)\\b"
+      ],
+      "max_age_days": 60
     }
   }
 }

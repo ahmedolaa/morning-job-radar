@@ -51,9 +51,10 @@ LAST_PROBLEMS: list[str] = []
 EXCLUDED_FILE =Path(__file__).resolve().parents[2] / ".tmp" / "ingawa_excluded.json"
 
 
-def title_matcher(config):
-    words = config["sources"]["ingawa"]["only_titles"]
-    return re.compile("|".join(f"(?:{w})" for w in words), re.I)
+def source_rule(config):
+    """Ingawa's title + age rule, shared with filter_jobs.JobFilter."""
+    from filter_jobs import SourceRule
+    return SourceRule(config, "ingawa")
 
 
 def _text(el, sel):
@@ -163,9 +164,9 @@ def _wait_list_change(pg, old_sig, timeout_ms):
 def fetch_jobs(fetcher, config, seen=None, log=None) -> list[Job]:
     cfg = config["sources"]["ingawa"]
     log = log or fetcher.log
-    wanted = title_matcher(config)
+    rule = source_rule(config)
     url = BASE + "/jobs"
-    jobs, stats = {}, {"cards": 0, "title_match": 0, "no_link": 0, "pages": 0, "empty_pages": 0,
+    jobs, stats = {}, {"cards": 0, "title_match": 0, "too_old": 0, "no_link": 0, "pages": 0, "empty_pages": 0,
                        "problems": []}
     LAST_PROBLEMS.clear()
     pages_before = 0
@@ -204,10 +205,14 @@ def fetch_jobs(fetcher, config, seen=None, log=None) -> list[Job]:
                         if not d["title"]:
                             continue
                         stats["cards"] += 1
-                        if not wanted.search(d["title"]):
+                        if not rule.title_ok(d["title"]):
                             excluded.add(d["title"])
                             continue
                         stats["title_match"] += 1
+                        posted = parse_date(d["posted_text"])
+                        if rule.too_old(posted):
+                            stats["too_old"] += 1         # no link needed for a job we won't keep
+                            continue
                         link = _copy_link(pg, card)
                         if not link:
                             stats["no_link"] += 1
@@ -216,7 +221,7 @@ def fetch_jobs(fetcher, config, seen=None, log=None) -> list[Job]:
                             continue
                         jobs[link] = Job(
                             title=d["title"], url=link, source=NAME, company=d["company"],
-                            location=d["location"], posted=parse_date(d["posted_text"]),
+                            location=d["location"], posted=posted,
                             description=d["description"],
                             remote=True if "Remote" in d["tags"] else None,
                             extra={"tags": d["tags"], "deadline": d["deadline"], "salary": d["salary"],
@@ -244,7 +249,7 @@ def fetch_jobs(fetcher, config, seen=None, log=None) -> list[Job]:
         browser.close()
     log(f"  Ingawa: {stats['cards']} cards read on {stats['pages']} pages "
         f"({stats['empty_pages']} empty), "
-        f"{stats['title_match']} graduate-trainee titles, {stats['no_link']} skipped (no link), "
+        f"{stats["title_match"]} graduate-trainee titles ({stats["too_old"]} older than {rule.max_age_days} days), {stats['no_link']} skipped (no link), "
         f"{len(jobs)} unique" + (f" - STOPPED EARLY: {stopped}" if stopped else "")
         + (f" - INCOMPLETE: {'; '.join(stats['problems'])}" if stats["problems"] else ""))
     EXCLUDED_FILE.parent.mkdir(parents=True, exist_ok=True)
