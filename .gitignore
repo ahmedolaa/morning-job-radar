@@ -3,3 +3,5 @@
 .venv/
 data/
 __pycache__/
+# daily job reports: personal use only, never published
+reports/
