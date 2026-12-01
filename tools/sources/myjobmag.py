@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bs4 import BeautifulSoup  # noqa: E402
 
 from lib.fetch import ScrapeStop  # noqa: E402
-from lib.jobs import MONTHS, Job, clean_text  # noqa: E402
+from lib.jobs import MONTHS, Job, clean_text, deadline_from_text, jsonld_jobposting_dates  # noqa: E402
 
 BASE = "https://www.myjobmag.com"
 NAME = "MyJobMag"
@@ -94,6 +94,35 @@ def fetch_jobs(fetcher, config, seen=None) -> list[Job]:
     if not jobs and errors:
         raise ScrapeStop("all MyJobMag pages failed: " + "; ".join(errors))
     return list(jobs.values())
+
+
+SITE_DEFAULT_EXPIRY_DAYS = 30
+
+
+def add_deadline(fetcher, job: Job):
+    """Read the job's own public page for its application deadline.
+
+    Called by run_radar.py for NEW jobs only (one polite request each).
+    1. A deadline written in the job's own text (div.job-details, e.g.
+       "Deadline: 1st March, 2027") wins.
+    2. Else the page's schema.org validThrough, BUT NOT when it is exactly
+       datePosted + 30 days: that is MyJobMag's automatic listing expiry, not
+       the employer's deadline (2026-12-01: 10 of 16 pages had it, and one
+       contradicted a "Deadline: 1st March, 2027" in the text).
+    3. Else no deadline -> "check deadline before applying".
+    """
+    html = fetcher.get(job.url).html
+    body = BeautifulSoup(html, "lxml").select_one("div.job-details")
+    stated = deadline_from_text(body.get_text(" ")) if body else None
+    posted, valid = jsonld_jobposting_dates(html)
+    site_default = bool(posted and valid and
+                        (date.fromisoformat(valid) - date.fromisoformat(posted)).days == SITE_DEFAULT_EXPIRY_DAYS)
+    if stated:
+        job.deadline, job.extra["deadline_from"] = stated, "job text"
+    elif valid and not site_default:
+        job.deadline, job.extra["deadline_from"] = valid, "job page data"
+    elif site_default:
+        job.extra["deadline_from"] = "none (site's automatic 30-day expiry ignored)"
 
 
 if __name__ == "__main__":

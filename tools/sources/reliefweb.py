@@ -39,6 +39,7 @@ def parse_listing(html):
             location=clean_text(country.get_text(" ")) if country else None,
             posted=parse_date(posted.get("datetime")) if posted else None,
             remote=None,
+            deadline=parse_date(closing.get("datetime")) if closing else None,   # listing's "Closing date"
             extra={"closing": parse_date(closing.get("datetime")) if closing else None, "track_hint": "NGO"},
         ))
     return out

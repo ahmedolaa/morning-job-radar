@@ -43,6 +43,19 @@ Claude reads each new job and compares it with Ahmed's CV (`Documents\Ahmed_Late
 - 1–2 lines on why (which CV experience fits, and what's missing)
 - Sort the highest scores first
 
+## Deadlines (added 2026-12-01)
+The posted date is not the deadline. For every new job, the radar reads the application deadline wherever a public page or card shows one:
+- **MyJobMag:** the job page.
+- **ReliefWeb:** the "Closing date".
+- **Ingawa:** the card's "Deadline".
+- **Every source:** a sentence in the job text that labels a date as the deadline.
+
+Rules:
+- Jobs whose deadline has passed are dropped.
+- The report shows "closes in X days" and flags jobs closing within 7 days.
+- A job with no deadline listed is kept but marked "check deadline before applying".
+- Deadlines are never guessed.
+
 ## Output
 One HTML report in `reports/` named by date, e.g. `reports/2026-11-21.html`, opened in a browser. Each job shows title, company, location, source, posted date, score, reason and a link.
 

@@ -38,6 +38,7 @@ COLUMNS = [
     {"key": "location", "label": "Location", "type": "text", "width": 18},
     {"key": "source", "label": "Source", "type": "text", "width": 12},
     {"key": "posted", "label": "Posted", "type": "text", "width": 11},
+    {"key": "deadline", "label": "Deadline", "type": "text", "width": 11},
     {"key": "tracks", "label": "Track", "type": "list", "width": 18},
     {"key": "url", "label": "Link", "type": "url", "width": 40},
 ]
@@ -56,7 +57,12 @@ details.weak[open]>summary{margin-bottom:10px}
 .empty{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--muted)}
 ul.src{margin:8px 0 0;padding-left:18px}ul.src li{margin:2px 0}
 .fail{color:var(--warn)}
+td.dl{white-space:nowrap;min-width:120px}
+.dl-soon{color:#b42318;font-weight:700}
+@media (prefers-color-scheme:dark){.dl-soon{color:#ff8a80}}
+.dl-none{color:var(--warn);font-size:12px;white-space:normal}
 """
+SOON_DAYS = 7
 
 
 def _css() -> str:
@@ -88,7 +94,24 @@ def _safe_url(u):
     return u if isinstance(u, str) and re.match(r"https?://", u) else None
 
 
-def _rows(items) -> str:
+def days_left(deadline_iso, run_date):
+    return (date.fromisoformat(deadline_iso) - run_date).days if deadline_iso else None
+
+
+def _deadline_cell(r, run_date) -> str:
+    d = r.get("deadline")
+    if not d:
+        return ('<td class="dl dl-none">No deadline listed'
+                '<div class="small">check deadline before applying</div></td>')
+    n = days_left(d, run_date)
+    when = ("Closed" if n < 0 else "Closes today" if n == 0 else "Closes tomorrow" if n == 1
+            else f"Closes in {n} days")
+    soon = 0 <= n <= SOON_DAYS
+    return (f'<td class="dl{" dl-soon" if soon else ""}">{"⚠ " if soon else ""}{when}'
+            f'<div class="small">{html.escape(d)}</div></td>')
+
+
+def _rows(items, run_date) -> str:
     out = []
     for r in items:
         s = r.get("score")
@@ -105,14 +128,16 @@ def _rows(items) -> str:
             f"<td>{_e(r.get('location'))}</td>"
             f"<td>{_e(r.get('source'))}</td>"
             f'<td style="white-space:nowrap">{_e(r.get("posted"))}</td>'
+            + _deadline_cell(r, run_date) +
             f'<td class="small">{_e(tracks)}</td>'
             "</tr>")
     return "".join(out)
 
 
-def _table(items) -> str:
-    head = "".join(f"<th>{h}</th>" for h in ("Score", "Job / company", "Why", "Location", "Source", "Posted", "Track"))
-    return f'<div class="tbl"><table><thead><tr>{head}</tr></thead><tbody>{_rows(items)}</tbody></table></div>'
+def _table(items, run_date) -> str:
+    head = "".join(f"<th>{h}</th>" for h in
+                   ("Score", "Job / company", "Why", "Location", "Source", "Posted", "Deadline", "Track"))
+    return f'<div class="tbl"><table><thead><tr>{head}</tr></thead><tbody>{_rows(items, run_date)}</tbody></table></div>'
 
 
 def render(data: dict) -> str:
@@ -121,8 +146,16 @@ def render(data: dict) -> str:
     unscored = [r for r in items if r.get("score") is None]
     weak = [r for r in items if r.get("score") is not None and r["score"] < STRONG]
     title = meta.get("site", "Morning Job Radar")
+    try:   # "closes in N days" is counted from the day the report was made, so rebuilds don't drift
+        run_date = date.fromisoformat(str(meta.get("scraped_at", ""))[:10])
+    except ValueError:
+        run_date = date.today()
+    soon = sum(1 for r in items if r.get("deadline") and 0 <= days_left(r["deadline"], run_date) <= SOON_DAYS)
+    no_dl = sum(1 for r in items if not r.get("deadline"))
 
     cards = [(len(items), "New jobs"), (len(strong), f"Score {STRONG}+"), (len(weak), "Weak matches"),
+             (soon, f"Closing within {SOON_DAYS} days"), (no_dl, "No deadline listed"),
+             (meta.get("expired_dropped"), "Expired (dropped)"),
              (meta.get("items_seen"), "Jobs found"), (meta.get("duplicates_removed"), "Already shown / dupes")]
     cards_html = "".join(
         f'<div class="card"><div class="n">{c if c is not None else "—"}</div><div class="l">{lbl}</div></div>'
@@ -136,9 +169,9 @@ def render(data: dict) -> str:
     if strong or unscored:
         main = ""
         if strong:
-            main += _table(strong)
+            main += _table(strong, run_date)
         if unscored:
-            main += f'<h2>Not scored ({len(unscored)})</h2><p class="small">Claude could not score these; check them yourself.</p>' + _table(unscored)
+            main += f'<h2>Not scored ({len(unscored)})</h2><p class="small">Claude could not score these; check them yourself.</p>' + _table(unscored, run_date)
     else:
         msg = "No new jobs since the last run." if not items else f"No new jobs scored {STRONG} or more today."
         main = f'<div class="empty">{msg}</div>'
@@ -146,7 +179,7 @@ def render(data: dict) -> str:
     weak_html = ""
     if weak:
         weak_html = (f'<details class="weak" style="margin-top:26px"><summary>Weak matches ({len(weak)}) '
-                     f'<span class="small">score under {STRONG} · click to open</span></summary>{_table(weak)}</details>')
+                     f'<span class="small">score under {STRONG} · click to open</span></summary>{_table(weak, run_date)}</details>')
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -179,7 +212,7 @@ def build(jobs, meta: dict, open_browser=True) -> Path:
     rows = [{
         "title": j.title, "score": j.extra.get("score"), "reason": j.extra.get("reason"),
         "company": j.company, "location": j.location, "source": j.source,
-        "posted": j.posted, "tracks": j.extra.get("tracks") or [], "url": j.url,
+        "posted": j.posted, "deadline": j.deadline, "tracks": j.extra.get("tracks") or [], "url": j.url,
     } for j in jobs]
     rows.sort(key=_sort_key)
     path = report_path()

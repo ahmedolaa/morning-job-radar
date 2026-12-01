@@ -52,8 +52,14 @@ def only_new(jobs, seen):
     return [j for j in jobs if canonical_url(j.url) not in seen]
 
 
-def mark(jobs, seen):
+def mark(jobs, seen, note=None):
+    """note='expired': dropped because its deadline had passed (never shown)."""
     now = datetime.now().isoformat(timespec="seconds")
     for j in jobs:
-        seen.setdefault(canonical_url(j.url), {"first_seen": now, "title": j.title, "source": j.source})
+        entry = {"first_seen": now, "title": j.title, "source": j.source}
+        if note:
+            entry["status"] = note
+        if j.deadline:
+            entry["deadline"] = j.deadline
+        seen.setdefault(canonical_url(j.url), entry)
     return seen

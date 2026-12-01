@@ -45,6 +45,16 @@ Hand-test one piece:
    - It must also be in Nigeria, or remote and open to Nigeria (Worldwide / Africa / EMEA …).
    - A sample of dropped jobs goes to `.tmp/filtered_out.json` for tuning.
 3. **Dedupe** by canonical link and by title + company, then keep only jobs **not** in `data/seen_jobs.json`.
+3b. **Deadlines** (`run_radar.add_deadlines`, new jobs only).
+   - **Where the date comes from:**
+     - ReliefWeb: the listing's "Closing date".
+     - Ingawa: the card's "Deadline <date>".
+     - MyJobMag: the job page (`myjobmag.add_deadline`). A deadline written in `div.job-details` wins. Otherwise the schema.org `validThrough` is used, **unless** it's exactly posted + 30 days, which is MyJobMag's automatic expiry.
+     - Remotive and DailyRemote: no deadline field.
+   - **Fallback for every source:** `lib.jobs.deadline_from_text`, a strict "Deadline / Closing date / Applications close / Apply before + full date with year" pattern.
+   - Deadline before today → dropped and remembered in memory as `"status": "expired"`.
+   - No deadline → kept, and the report says "No deadline listed – check deadline before applying".
+   - `--redo-today` forgets the jobs first shown today and runs again. The old report is kept as `<date>-replaced-HHMM`.
 4. **Score** (`score_jobs.py`).
    - Sends batches of 8 to `claude -p` with no tools and a JSON schema. A score is 0–100 plus a 1–2 line reason.
    - A failed batch is retried once. If it fails again, those jobs show "Not scored" and never get an invented score.
@@ -89,6 +99,10 @@ Not used: Jobberman (blocks job pages), HotNigerianJobs (blocks AI bots).
 - 2026-11-22: The first scheduled run used a visible `cmd` window and ended with `0xC000013A` (console closed or Ctrl+C). We switched to a hidden launcher.
 - 2026-11-23: `conhost.exe --headless` as the task action exits without running anything, yet reports result 0. A `wscript` + `.vbs` launcher (window style 0, waits for exit) works.
 - 2026-11-23: Catch-up confirmed: the laptop was off at 09:00, and the task started at 10:03 when it came back on.
+- 2026-12-01: The top match on 27 Nov (FCMB, Ingawa) had already expired. Ingawa showed no deadline for it anywhere, card or job page, only "Posted 1 months ago". Such jobs can't be dropped, only flagged "check deadline before applying".
+- 2026-12-01: MyJobMag's `validThrough` is often datePosted + 30 days, the site's automatic expiry (10 of 16 pages). One of those pages said "Deadline: 1st March, 2027" in its text. The text wins, and an exact +30 days is ignored.
+- 2026-12-01: MyJobMag job pages were refused as "bot challenge" because a reCAPTCHA widget sits in a form. The scraper fix: a captcha widget alone counts as a block only when the page has under 1,500 characters of visible text. Cloudflare markers and challenge titles still always count.
+- 2026-12-01: ReliefWeb now answers HTTP 406 ("Request not acceptable… if you are a human, contact ocha-cloud-ops@un.org"), a firewall block on automated requests. Don't work around it. Options: request the official API appname, or ask OCHA to allow the radar.
 - 2026-11-27: The scheduled catch-up run (10:05) failed with every source showing "robots.txt does not allow … (rule 'Disallow: /')". That's the fetcher's message when robots.txt is **unreachable**, which per the RFC means disallow-all; the sites weren't actually blocking us. The laptop had just woken and Wi-Fi wasn't up, and a 30 s retry wasn't enough. Fix: `wait_for_network()` (up to 10 min) before fetching. If every source shows 'Disallow: /' at once, suspect the network first.
 - 2026-11-27: Ingawa's app file (597 KB) is served at ~2–3 KB/s, so the page took 40–60 s+ to load and sometimes timed out. It's marked `immutable`, so a persistent browser profile (`.tmp/browser-profile-ingawa`, scraper `profile_dir=`) caches it after the first download.
 - 2026-11-27: On Ingawa, the same job title can start two pages in a row, so "first title changed" missed page 13. Pages are now tracked by the site's own "Page N of M" text plus all titles, and a partly-read source shows "INCOMPLETE: …" in the report instead of failing silently.

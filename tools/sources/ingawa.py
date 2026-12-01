@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from lib.fetch import FetchFailed, ScrapeStop  # noqa: E402
-from lib.jobs import Job, clean_text, parse_date  # noqa: E402
+from lib.jobs import Job, clean_text, parse_date, parse_deadline  # noqa: E402
 from common.render import BrowserFetcher  # noqa: E402  (scraper package; path set by lib.fetch)
 
 NAME = "Ingawa Job Bank"
@@ -224,6 +224,7 @@ def fetch_jobs(fetcher, config, seen=None, log=None) -> list[Job]:
                             location=d["location"], posted=posted,
                             description=d["description"],
                             remote=True if "Remote" in d["tags"] else None,
+                            deadline=parse_deadline(d["deadline"]),   # card's "Deadline <date>", if shown
                             extra={"tags": d["tags"], "deadline": d["deadline"], "salary": d["salary"],
                                    "search": term},
                         )

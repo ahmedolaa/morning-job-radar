@@ -13,7 +13,7 @@ import argparse
 import json
 import sys
 import time
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -50,6 +50,64 @@ def wait_for_network(max_minutes=10, every_s=30) -> bool:
         time.sleep(every_s)
 
 
+def add_deadlines(jobs, fetcher, today=None):
+    """Find each job's application deadline, then split off the expired ones.
+
+    1. The source's own listing/card value (ReliefWeb closing date, Ingawa card).
+    2. If the source module has add_deadline(): its public job page (MyJobMag:
+       schema.org validThrough). New jobs only, one polite request each.
+    3. Fallback for every source: a date the job text explicitly labels as the
+       deadline ("Application deadline: 5th December, 2026").
+    No deadline found -> kept, and the report says "check deadline before applying".
+    A deadline before today -> dropped as expired. A deadline of today is kept.
+    """
+    from lib.jobs import deadline_from_text
+    today = (today or date.today()).isoformat()
+    by_name = {m.NAME: m for m in SOURCES.values()}
+    st = {"from_page": 0, "from_text": 0, "page_errors": 0}
+    for j in jobs:
+        mod = by_name.get(j.source)
+        if not j.deadline and hasattr(mod, "add_deadline"):
+            try:
+                mod.add_deadline(fetcher, j)
+                st["from_page"] += bool(j.deadline)
+            except ScrapeStop as e:
+                st["page_errors"] += 1
+                print(f"  deadline: could not read {j.url}: {str(e)[:120]}")
+        if not j.deadline:
+            j.deadline = deadline_from_text(j.description)
+            st["from_text"] += bool(j.deadline)
+    keep = [j for j in jobs if not (j.deadline and j.deadline < today)]
+    expired = [j for j in jobs if j.deadline and j.deadline < today]
+    st["listed"] = sum(1 for j in keep if j.deadline)
+    st["none"] = sum(1 for j in keep if not j.deadline)
+    return keep, expired, st
+
+
+def redo_today(seen):
+    """--redo-today: forget the jobs first shown today so they are processed again.
+    Returns the forgotten count. (Today's report files are moved aside later,
+    only once the new report is ready to be written.)"""
+    today = date.today().isoformat()
+    forget = [u for u, v in seen.items() if str(v.get("first_seen", "")).startswith(today)]
+    for u in forget:
+        del seen[u]
+    return len(forget)
+
+
+def move_todays_reports_aside():
+    from build_report import REPORTS
+    today, stamp = date.today().isoformat(), datetime.now().strftime("%H%M")
+    moved = []
+    for p in sorted(REPORTS.glob(f"{today}*")):
+        if "-replaced-" in p.name or p.suffix not in (".html", ".json"):
+            continue
+        target = p.with_name(f"{p.stem}-replaced-{stamp}{p.suffix}")
+        p.rename(target)
+        moved.append(target.name)
+    return moved
+
+
 SOURCES = {"reliefweb": reliefweb, "myjobmag": myjobmag, "remotive": remotive,
            "dailyremote": dailyremote, "ingawa": ingawa}
 
@@ -61,6 +119,9 @@ def main(argv=None):
     ap.add_argument("--no-score", action="store_true", help="skip Claude scoring (quick test)")
     ap.add_argument("--dry-run", action="store_true", help="do not update the seen-jobs memory")
     ap.add_argument("--no-open", action="store_true", help="do not open the report in a browser")
+    ap.add_argument("--redo-today", action="store_true",
+                    help="process again the jobs first shown today (forget them, run, and replace "
+                         "today's report; the old one is kept as <date>-replaced-HHMM)")
     a = ap.parse_args(argv)
 
     t0 = time.time()
@@ -69,6 +130,11 @@ def main(argv=None):
         return 3
     config =json.loads((ROOT / "config" / "search.json").read_text(encoding="utf-8"))
     seen = seen_mod.load()
+    redo_note = None
+    if a.redo_today:
+        n = redo_today(seen)          # only in memory; saved at the end of a successful run
+        redo_note = f"re-run of today: {n} jobs first shown today were processed again"
+        print(redo_note)
     fetcher = get_fetcher()
     status, all_jobs = {}, []
 
@@ -123,6 +189,15 @@ def main(argv=None):
             st["new"] = sum(1 for j in new if j.source == name)
     print(f"found {len(all_jobs)} · match {len(kept)} · after dedupe {len(unique)} · NEW {len(new)}")
 
+    # Application deadlines (new jobs only), then drop jobs whose deadline has passed.
+    new, expired, dl = add_deadlines(new, fetcher)
+    for name, st in status.items():
+        if "found" in st:
+            st["expired"] = sum(1 for j in expired if j.source == name)
+            st["new"] = sum(1 for j in new if j.source == name)
+    print(f"deadlines: {dl['listed']} listed ({dl['from_page']} read from job pages, {dl['from_text']} from job text) · "
+          f"{len(expired)} expired and dropped · {dl['none']} with no deadline listed · NEW now {len(new)}")
+
     score_note = "skipped (--no-score)"
     if new and not a.no_score:
         import score_jobs
@@ -132,6 +207,7 @@ def main(argv=None):
 
     src_line = " · ".join(
         (f"{n}: {s['found']} found / {s['match']} match / {s['new']} new"
+         + (f" / {s['expired']} expired" if s.get("expired") else "")
          + (f" (INCOMPLETE: {s['warning'][:200]})" if s.get("warning") else ""))
         if "found" in s else f"{n}: FAILED ({s['error'][:300]})"
         for n, s in status.items())
@@ -152,10 +228,22 @@ def main(argv=None):
         "seconds": round(time.time() - t0),
         "user_agent": fetcher.session.headers.get("User-Agent"),
         "notes": [src_line, f"Scoring: {score_note}",
+                  f"Deadlines: {dl['listed']} listed, {dl['none']} not listed, "
+                  f"{len(expired)} jobs dropped because their deadline had passed"
+                  + (f" ({'; '.join(e.title[:50] for e in expired[:5])}{' …' if len(expired) > 5 else ''})"
+                     if expired else "") + ".",
                   "'Duplicates removed' includes jobs already shown in an earlier report."],
+        "expired_dropped": len(expired),
+        "deadline_listed": dl["listed"],
+        "deadline_missing": dl["none"],
+        "redo_of": redo_note,
     }
     try:
         from build_report import build
+        if a.redo_today and not a.dry_run:
+            moved = move_todays_reports_aside()
+            if moved:
+                print(f"previous report(s) kept as: {', '.join(moved)}")
         out = build(new, meta, open_browser=not a.no_open)
     except Exception as e:  # noqa: BLE001
         print(f"Report failed: {type(e).__name__}: {e}")
@@ -163,8 +251,10 @@ def main(argv=None):
     print(f"Report: {out}")
 
     if not a.dry_run:
-        seen_mod.save(seen_mod.mark(new, seen))
-        print(f"Memory: {len(new)} jobs marked as seen ({len(seen)} total)")
+        seen_mod.mark(new, seen)
+        # Expired jobs are remembered too, so their pages are not fetched again every day.
+        seen_mod.save(seen_mod.mark(expired, seen, note="expired"))
+        print(f"Memory: {len(new)} jobs marked as seen, {len(expired)} as expired ({len(seen)} total)")
     print(src_line)
     return 0
 
